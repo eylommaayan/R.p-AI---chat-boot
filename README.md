@@ -8,6 +8,7 @@
 npm install
 npm run dev
 ```
+<img width="1900" height="852" alt="image" src="https://github.com/user-attachments/assets/a85cb6e5-89b7-4721-8933-c6d0311cc01d" />
 
 ## מבנה הקוד
 
