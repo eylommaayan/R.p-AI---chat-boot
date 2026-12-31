@@ -1,0 +1,94 @@
+.start-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 3rem 2rem;
+  overflow-y: auto;
+}
+
+.lesson-card {
+  width: min(100%, 100rem);
+  margin: auto;
+  padding: 4rem;
+  color: #eee;
+  background: #0d111a;
+  border: 1px solid rgba(123, 142, 188, 0.2);
+  border-radius: 2rem;
+  box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.25);
+}
+
+.eyebrow {
+  color: #fe8d5c;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.lesson-card h1 {
+  font-size: clamp(2.8rem, 5vw, 4.6rem);
+  margin-bottom: 1.2rem;
+}
+
+.lesson-intro,
+.lesson-item p {
+  color: #b8c3dc;
+  font-size: 1.6rem;
+  line-height: 1.7;
+}
+
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 2.5rem 0;
+}
+
+.lesson-item {
+  padding: 2rem;
+  background: #131927;
+  border-radius: 1.2rem;
+}
+
+.lesson-item h2 {
+  color: #fff;
+  font-size: 1.9rem;
+  margin-bottom: 1rem;
+}
+
+.lesson-item p + p {
+  margin-top: 0.7rem;
+}
+
+.lesson-item code {
+  color: #ffb18c;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.start-page-btn {
+  min-width: 24rem;
+  min-height: 6rem;
+  padding: 1rem 3rem;
+  background: linear-gradient(135deg, #f42f5f, #8e25bf);
+  border: none;
+  border-radius: 1rem;
+  font-family: 'Exo 2', sans-serif;
+  font-size: 2.4rem;
+  font-weight: bold;
+  color: #eee;
+  text-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.start-page-btn:hover { filter: brightness(1.12); }
+
+.start-page-btn:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 650px) {
+  .lesson-card { padding: 2.5rem 1.8rem; }
+  .lesson-grid { grid-template-columns: 1fr; }
+}
