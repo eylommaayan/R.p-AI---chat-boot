@@ -33,8 +33,8 @@ const ChatBotStart = ({ onStartChat }) => {
           <article className="lesson-item">
             <h2>איך הוספנו AI?</h2>
             <p><code>sendMessage</code> בודקת שיש טקסט, מוסיפה את הודעת המשתמש ושומרת אותה.</p>
-            <p>אחר כך בקשת <code>fetch</code> שולחת הודעה ל־API. התשובה נשמרת ומוצגת כהודעת AI.</p>
-            <p>בפרויקט אמיתי יש לשלוח את הבקשה דרך שרת. מפתח API בתוך React גלוי למבקרים.</p>
+            <p>חיבור Gemini עדיין לא מומש. כדי לקבל תשובות צריך להוסיף endpoint בשרת ולקרוא לו מתוך React.</p>
+            <p>שלבי ההמשך, כולל שימוש בתוכן More-Ways ושמירת מפתח API בסוד, מופיעים ב־README.</p>
           </article>
         </div>
 

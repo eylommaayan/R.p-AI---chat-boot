@@ -62,66 +62,9 @@ const ChatBotApp = ({ onGoBack, chats, setChats, activeChat, setActiveChat, onNe
       })
       setChats(updatedChats)
       localStorage.setItem('chats', JSON.stringify(updatedChats))
-      setIsTyping(true)
-
-      // מפתח API לא נשמר בקוד המקור. משתנה Vite עדיין גלוי בדפדפן;
-      // לשימוש אמיתי יש להעביר את הבקשה לשרת ששומר את המפתח בסוד.
-      const apiKey = import.meta.env.VITE_OPENAI_API_KEY
-      if (!apiKey) {
-        setIsTyping(false)
-        setMessages(updatedMessages)
-        window.alert('כדי לקבל תשובות AI צריך להגדיר שרת מאובטח עבור מפתח ה־API. ראו README.')
-        return
-      }
-
-      let response
-      try {
-        response = await fetch('https://api.openai.com/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${apiKey}`,
-        },
-        body: JSON.stringify({
-          model: 'gpt-3.5-turbo',
-          messages: [{ role: 'user', content: inputValue }],
-          max_tokens: 500,
-        }),
-        })
-      } catch (error) {
-        setIsTyping(false)
-        window.alert(`לא הצלחנו להתחבר ל־AI: ${error.message}`)
-        return
-      }
-
-      try {
-        const data = await response.json()
-        if (!response.ok) throw new Error(data.error?.message || 'בקשת ה־AI נכשלה')
-        const chatResponse = data.choices[0].message.content.trim()
-
-        const newResponse = {
-          type: 'response',
-          text: chatResponse,
-          timestamp: new Date().toLocaleTimeString(),
-        }
-
-        const updatedMessagesWithResponse = [...updatedMessages, newResponse]
-        setMessages(updatedMessagesWithResponse)
-        localStorage.setItem(activeChat, JSON.stringify(updatedMessagesWithResponse))
-
-        const updatedChatsWithResponse = chats.map((chat) => {
-          if (chat.id === activeChat) {
-            return { ...chat, messages: updatedMessagesWithResponse }
-          }
-          return chat
-        })
-        setChats(updatedChatsWithResponse)
-        localStorage.setItem('chats', JSON.stringify(updatedChatsWithResponse))
-      } catch (error) {
-        window.alert(`לא הצלחנו לקבל תשובה מה־AI: ${error.message}`)
-      } finally {
-        setIsTyping(false)
-      }
+      // חיבור השרת ל־Gemini הוא שלב לימודי שמפורט ב־README.
+      // ההודעה נשמרת, אבל כרגע אין endpoint שמחזיר תשובת AI.
+      window.alert('הודעתך נשמרה. חיבור Gemini עדיין לא הוגדר — ראו את שלבי ההמשך ב־README.')
     }
   }
 
